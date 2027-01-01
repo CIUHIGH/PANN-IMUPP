@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hapus Background Gambar</title>
+<style>
+:root{--bg:#070b1d;--text:#eef2ff;--muted:#a7b0d0;--line:#ffffff22;--panel:#ffffff0d;--mint:#4ef2c2;--sky:#5aa9ff;--violet:#a77bff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+.aurora{position:fixed;inset:-30%;z-index:-1;filter:blur(70px);opacity:.55;
+background:radial-gradient(40% 30% at 30% 30%,var(--mint),transparent 70%),radial-gradient(35% 35% at 70% 35%,var(--violet),transparent 70%),radial-gradient(45% 30% at 50% 60%,var(--sky),transparent 70%);
+animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(8%,-5%) rotate(12deg)}}
+@media (prefers-reduced-motion:reduce){.aurora,.spin{animation:none!important}}
+main{max-width:880px;margin:auto;padding:48px 18px}
+h1{font-size:clamp(2rem,7vw,3.4rem);line-height:1.1;letter-spacing:-.03em;display:flex;gap:14px;align-items:center}
+h1 svg{width:1em;height:1em;flex:none;color:var(--mint)}
+.sub{color:var(--muted);margin:12px 0 28px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;backdrop-filter:blur(18px)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.field{flex:1 1 260px;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:#0006}
+.field:focus-within{border-color:var(--mint)}
+input{flex:1;min-width:0;background:none;border:0;outline:0;color:inherit;font:inherit;padding:13px 0}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--panel);color:inherit;font:600 .95rem inherit;font-family:inherit;cursor:pointer;text-decoration:none}
+.primary{border:0;color:#06101f;background:linear-gradient(110deg,var(--mint),var(--sky),var(--violet))}
+button:disabled{opacity:.6;cursor:wait}
+button:focus-visible,.btn:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#status{display:flex;gap:10px;align-items:flex-start;margin-top:14px;color:var(--muted)}
+#status.err{color:#ff9bb0}
+#status:empty{display:none}
+.spin{animation:rot 1s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:20px}
+figcaption{display:flex;gap:8px;align-items:center;margin-bottom:10px;font-weight:600}
+.frame{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;overflow:hidden;color:var(--muted);background:#0005}
+.frame.check{background:repeating-conic-gradient(#ffffff26 0 25%,#ffffff0a 0 50%) 0 0/22px 22px}
+.frame img{width:100%;height:100%;object-fit:contain}
+.frame svg{width:44px;height:44px}
+.actions{margin-top:16px}
+[hidden]{display:none!important}
+details{margin-top:20px}
+summary{cursor:pointer}
+pre{overflow:auto;max-height:260px;margin-top:10px;font-size:.8rem}
+</style>
+</head>
+<body>
+<div class="aurora"></div>
+
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-wand" viewBox="0 0 24 24"><path d="M4 20 16 8M14 6l4 4M19 2v4M17 4h4M6 3v4M4 5h4M20 14v4M18 16h4"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></symbol>
+  <symbol id="i-load" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 17h.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></symbol>
+</svg>
+
+<main>
+  <h1><svg><use href="#i-wand"/></svg>Hapus background</h1>
+  <p class="sub">Tempel link gambar, lalu unduh hasilnya tanpa latar belakang.</p>
+
+  <section class="panel">
+    <form id="form" class="row">
+      <label class="field">
+        <svg><use href="#i-link"/></svg>
+        <input id="url" type="url" required placeholder="https://contoh.com/foto.jpg" aria-label="Link gambar">
+      </label>
+      <button id="go" class="primary"><svg><use href="#i-wand"/></svg>Hapus background</button>
+    </form>
+    <p id="status" role="status"></p>
+  </section>
+
+  <div class="grid">
+    <figure class="panel">
+      <figcaption><svg><use href="#i-image"/></svg>Gambar asli</figcaption>
+      <div class="frame" id="before"><svg><use href="#i-image"/></svg></div>
+    </figure>
+    <figure class="panel">
+      <figcaption><svg><use href="#i-wand"/></svg>Hasil</figcaption>
+      <div class="frame check" id="after"><svg><use href="#i-image"/></svg></div>
+    </figure>
+  </div>
+
+  <div class="row actions" id="actions" hidden>
+    <button id="download" class="primary"><svg><use href="#i-down"/></svg>Unduh hasil</button>
+    <button id="copy"><svg><use href="#i-copy"/></svg>Salin link</button>
+  </div>
+
+  <details class="panel" id="debug" hidden>
+    <summary>Respons JSON dari API</summary>
+    <pre id="json"></pre>
+  </details>
+</main>
+
+<script>
+const API = "https://api.nexadev.my.id/tools/remove/?url=";
+const $ = id => document.getElementById(id);
+let result = "";
+
+function status(text, icon, isError) {
+  const el = $("status");
+  el.className = isError ? "err" : "";
+  el.innerHTML = `<svg class="${icon === "load" ? "spin" : ""}"><use href="#i-${icon}"/></svg>`;
+  el.append(text);
+}
+
+function show(box, src) {
+  const img = new Image();
+  img.alt = box === "before" ? "Gambar asli" : "Gambar tanpa background";
+  img.src = src;
+  $(box).replaceChildren(img);
+}
+
+// Mencari link gambar hasil di dalam JSON, apa pun susunannya
+function findImage(data, input) {
+  const found = [];
+  (function walk(value, key) {
+    if (typeof value === "string") {
+      if (/^(https?:\/\/|data:image\/)/i.test(value) && value !== input) found.push({ key, value });
+    } else if (value && typeof value === "object") {
+      Object.entries(value).forEach(([k, v]) => walk(v, k));
+    }
+  })(data, "");
+  const best = found.find(f => /result|output|no_?bg|remove/i.test(f.key))
+            || found.find(f => /url|image|link|download/i.test(f.key))
+            || found.find(f => /\.(png|webp|jpe?g)(\?|$)/i.test(f.value));
+  return best ? best.value : "";
+}
+
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const input = $("url").value.trim();
+  $("go").disabled = true;
+  $("actions").hidden = true;
+  $("debug").hidden = true;
+  $("after").innerHTML = '<svg class="spin"><use href="#i-load"/></svg>';
+  show("before", input);
+  status("Sedang menghapus background…", "load");
+
+  const control = new AbortController();
+  const timer = setTimeout(() => control.abort(), 60000);
+  try {
+    const res = await fetch(API + encodeURIComponent(input), { signal: control.signal });
+    const type = res.headers.get("content-type") || "";
+
+    if (res.ok && type.startsWith("image/")) {
+      result = URL.createObjectURL(await res.blob());
+    } else {
+      let data;
+      try { data = await res.json(); }
+      catch { throw new Error(`Server API bermasalah (kode ${res.status}). Coba lagi nanti.`); }
+      $("json").textContent = JSON.stringify(data, null, 2);
+      $("debug").hidden = false;
+      if (!res.ok || data.status === false) throw new Error(data.message || "API menolak permintaan.");
+      result = findImage(data, input);
+      if (!result) throw new Error("Link hasil tidak ditemukan. Cek respons JSON di bawah.");
+    }
+    show("after", result);
+    $("actions").hidden = false;
+    status("Background berhasil dihapus.", "check");
+  } catch (err) {
+    $("after").innerHTML = '<svg><use href="#i-alert"/></svg>';
+    const msg = err.name === "AbortError" ? "API terlalu lama merespons. Coba lagi."
+              : err instanceof TypeError ? "Tidak bisa terhubung ke API. Server mungkin mati atau memblokir akses dari browser (CORS)."
+              : err.message;
+    status(msg, "alert", true);
+  } finally {
+    clearTimeout(timer);
+    $("go").disabled = false;
+  }
+});
+
+$("download").addEventListener("click", async () => {
+  try {
+    const blob = await (await fetch(result)).blob();
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "tanpa-background.png";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  } catch {
+    window.open(result, "_blank", "noopener");
+  }
+});
+
+$("copy").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(result);
+    status("Link hasil disalin.", "check");
+  } catch {
+    status("Link tidak bisa disalin di browser ini.", "alert", true);
+  }
+});
+</script>
+</body>
+</html>
